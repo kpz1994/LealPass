@@ -3,6 +3,9 @@
 Guía para **Dev Media Chile**. Al final tendrás LealPass corriendo en
 `https://<backend-id>--<project-id>.hostingservice.app` con la base de datos conectada.
 
+> 📘 **¿Todavía no subes el código a GitHub?** Empieza por **[GITHUB.md](./GITHUB.md)**: los
+> pasos 5B y 7 de esta guía asumen que el repositorio ya existe en GitHub.
+
 ---
 
 ## ⚠️ Antes de empezar: la decisión importante

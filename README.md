@@ -3,6 +3,12 @@
 Producto de **Dev Media Chile**. Tarjetas de sellos digitales que viven en **Apple Wallet** y
 **Google Wallet**, con notificaciones por **geocerca** alrededor del local.
 
+| Guía | Para qué |
+|---|---|
+| **[GITHUB.md](./GITHUB.md)** | Subir el código a GitHub y conectar el deploy automático |
+| **[FIREBASE.md](./FIREBASE.md)** | Desplegar en Firebase App Hosting + base de datos |
+| `README.md` (este archivo) | Instalación local, credenciales y Supabase |
+
 - Sitio público: landing con vídeo, planes de **$30.000** y **$60.000 CLP/mes**.
 - Cuentas de restaurante: **correo + contraseña**, con su propio panel en `/panel`.
 - Panel de administración (equipo LealPass): `/admin`, contraseña **`23091994`**.
@@ -86,6 +92,10 @@ npm run build && npm run start
 ---
 
 ## 4. Subir el proyecto a GitHub (paso a paso)
+
+> 📘 **Guía ampliada en [GITHUB.md](./GITHUB.md)**: autenticación con Personal Access Token o
+> SSH, asistente automático (`scripts/connect-github.sh`), mensajes de commit, protección de
+> rama, qué hacer si subiste algo sensible y tabla de 8 problemas frecuentes.
 
 ### 4.1 Crear el repositorio
 
