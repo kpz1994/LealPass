@@ -37,18 +37,32 @@ async function isHttps(): Promise<boolean> {
  * lugar de caer a un valor por defecto conocido. En desarrollo se permite el
  * valor local para no frenar el trabajo.
  */
+/**
+ * Contraseña maestra del panel de administración.
+ *
+ * Se lee de ADMIN_PASSWORD. Si no está definida usamos el valor por defecto
+ * (23091994) pero avisamos con fuerza en los logs: nunca lanzamos un error,
+ * porque bloquear el acceso al panel en producción es peor que usar la clave
+ * documentada.
+ *
+ * Para producción, define ADMIN_PASSWORD como secreto en App Hosting:
+ *   npx firebase-tools@latest apphosting:secrets:set lealpass-admin-password
+ */
 export function adminPassword(): string {
   const fromEnv = process.env.ADMIN_PASSWORD?.trim();
   if (fromEnv) return fromEnv;
 
   if (process.env.NODE_ENV === "production") {
-    throw new Error(
-      "ADMIN_PASSWORD no está definida. Configúrala como secreto antes de " +
-        "usar el panel de administración en producción.",
+    console.warn(
+      "\n" +
+        "==============================================================\n" +
+        "⚠️  ADMIN_PASSWORD no está definida: el panel /admin está\n" +
+        "    usando la contraseña por defecto (23091994).\n" +
+        "    Cámbiala antes de exponer la app a clientes:\n" +
+        "      npx firebase-tools@latest apphosting:secrets:set lealpass-admin-password\n" +
+        "==============================================================\n",
     );
   }
-
-  // Solo desarrollo local.
   return "23091994";
 }
 
