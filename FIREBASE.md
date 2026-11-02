@@ -3,8 +3,29 @@
 Guía para **Dev Media Chile**. Al final tendrás LealPass corriendo en
 `https://<backend-id>--<project-id>.hostingservice.app` con la base de datos conectada.
 
+> ✅ **Repositorio ya conectado:** `https://github.com/kpz1994/LealPass`
+>
+> ⚡ **Atajo:** `chmod +x scripts/setup-firebase.sh && ./scripts/setup-firebase.sh`
+> verifica versiones, secretos, crea el backend y despliega con validaciones.
+
 > 📘 **¿Todavía no subes el código a GitHub?** Empieza por **[GITHUB.md](./GITHUB.md)**: los
 > pasos 5B y 7 de esta guía asumen que el repositorio ya existe en GitHub.
+
+## ⚠️ Dos requisitos que rompen el deploy si se olvidan
+
+**1. Versión de firebase-tools.** Next.js 16 necesita `firebase-tools` **15.17.0 o superior**
+(en versiones anteriores el adaptador no reconoce Next.js 16 y el build falla). Verifica:
+
+```bash
+npx -y firebase-tools@latest --version    # debe ser 15.17.0 o más
+```
+
+**2. El build NO necesita la base de datos (ya corregido).** Antes, `src/db/index.ts` creaba el
+pool de conexiones al importar el módulo, así que Cloud Build lanzaba
+`Error: DATABASE_URL is required` y el deploy moría, porque `DATABASE_URL` está configurado como
+secreto solo de RUNTIME. Ahora la conexión es **perezosa**: se crea en la primera consulta real,
+no al importar. Si clonas el repo, ya viene corregido — solo tenlo presente si refactorizas
+`src/db/index.ts`.
 
 ---
 
@@ -302,9 +323,10 @@ la primera vez.
 
 1. Ve a **App Hosting** → **Create backend** / **Crear backend**.
 2. **Backend ID:** `lealpass`.
-3. **Region:** `us-west1`.
+3. **Region:** App Hosting no tiene región en Sudamérica. `us-east4` es el nuevo default del CLI;
+   `us-west1` también funciona bien. Junto con Supabase en São Paulo da buena latencia a Chile.
 4. En **GitHub repository**: clic **Authorize GitHub** y concede acceso a Firebase.
-5. Elige tu repositorio `lealpass` y la rama **`main`**.
+5. Elige el repositorio **`kpz1994/LealPass`** y la rama **`main`**.
 6. **Deploy settings**:
    - **Rollout on push to `main`:** ✅ activado → cada `git push` a `main` despliega en producción.
    - **Pull request checks:** ✅ activado → Firebase deja un comentario con la URL de vista previa
@@ -583,6 +605,8 @@ referenciados antes de gastar un build en producción.
 |---|---|---|
 | `App Hosting requires the Blaze plan` | Plan Spark | Sube a Blaze (paso 2.2) |
 | `No lockfile found` | Falta `package-lock.json` | `npm install` y súbelo a GitHub |
+| El adaptador no reconoce Next.js 16 | `firebase-tools` < 15.17 | `npx -y firebase-tools@latest` (paso 1.1) |
+| `Error: DATABASE_URL is required` durante el build | Se creaba el pool al importar | Ya corregido: conexión perezosa en `src/db/index.ts` |
 | Build falla con `permission denied` al leer un secreto | Falta conceder acceso | `firebase apphosting:secrets:grantaccess` |
 | `NEXT_PUBLIC_...` no llega al navegador | Se marcó solo `RUNTIME` | Las `NEXT_PUBLIC_` deben estar en `BUILD` |
 | `/api/health` → `{"ok":false}` | No conecta a la base | Puerto 6543, password URL-encoded, SSL |
