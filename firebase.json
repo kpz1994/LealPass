@@ -1,0 +1,21 @@
+{
+  "apphosting": {
+    "backendId": "lealpass",
+    "rootDir": "/",
+    "ignore": [
+      "node_modules",
+      ".git",
+      ".next",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "drizzle",
+      "README.md",
+      "*.md"
+    ]
+  },
+  "emulators": {
+    "apphosting": {
+      "port": 5001
+    }
+  }
+}

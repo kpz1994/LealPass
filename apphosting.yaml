@@ -1,0 +1,79 @@
+# ===================================================================
+# LealPass · configuración de Firebase App Hosting
+# Docs: https://firebase.google.com/docs/app-hosting/configure
+#
+# Este archivo SE sube a GitHub (es seguro: los secretos son referencias
+# a Cloud Secret Manager, nunca valores en claro).
+# ===================================================================
+
+# Recursos del servicio Cloud Run que corre la app.
+runConfig:
+  # 0 = escala a cero (no cuesta si no hay tráfico). Sube a 1 si quieres
+  # eliminar el "arranque en frío" en la primera visita.
+  minInstances: 0
+  maxInstances: 10
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+# Variables de entorno y secretos.
+# Los valores sensibles se guardan con:
+#   npx firebase-tools@latest apphosting:secrets:set NOMBRE_SECRETO
+env:
+  # Marca de compilación (evita telemetría durante el build).
+  - variable: NEXT_TELEMETRY_DISABLED
+    value: "1"
+    availability:
+      - BUILD
+
+  # --- SECRETOS (RUNTIME) -----------------------------------------
+  # Cada uno se crea con `apphosting:secrets:set`. NO poner `availability:
+  # BUILD` en secretos: puede provocar errores al inicializar el runtime.
+
+  - variable: DATABASE_URL
+    secret: lealpass-database-url
+    availability:
+      - RUNTIME
+
+  - variable: ADMIN_PASSWORD
+    secret: lealpass-admin-password
+    availability:
+      - RUNTIME
+
+  - variable: ADMIN_SESSION_SECRET
+    secret: lealpass-admin-session-secret
+    availability:
+      - RUNTIME
+
+  - variable: RESTAURANT_SESSION_SECRET
+    secret: lealpass-restaurant-session-secret
+    availability:
+      - RUNTIME
+
+  # --- OPCIONAL: certificados de Wallet ---------------------------
+  # Descomenta cuando tengas las credenciales reales de Apple/Google.
+
+  # - variable: APPLE_WALLET_CERT
+  #   secret: lealpass-apple-wallet-cert
+  #   availability:
+  #     - RUNTIME
+  # - variable: APPLE_WALLET_KEY
+  #   secret: lealpass-apple-wallet-key
+  #   availability:
+  #     - RUNTIME
+  # - variable: APPLE_WALLET_PASS_ID
+  #   secret: lealpass-apple-pass-id
+  #   availability:
+  #     - RUNTIME
+  # - variable: APPLE_WALLET_TEAM_ID
+  #   secret: lealpass-apple-team-id
+  #   availability:
+  #     - RUNTIME
+  # - variable: GOOGLE_WALLET_ISSUER_ID
+  #   secret: lealpass-google-issuer-id
+  #   availability:
+  #     - RUNTIME
+  # - variable: GOOGLE_WALLET_SA_JSON
+  #   secret: lealpass-google-sa-json
+  #   availability:
+  #     - RUNTIME
