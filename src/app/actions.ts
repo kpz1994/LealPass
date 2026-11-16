@@ -111,7 +111,7 @@ export async function activatePlan(
   const city = text(formData, "city");
   const region = text(formData, "region");
   const address = text(formData, "address");
-  const planId = text(formData, "plan") || "esencial";
+  const planId = text(formData, "plan") || "unico";
   const rewardName = text(formData, "rewardName") || "Postre o bebida gratis";
   const stampsGoalRaw = Number(text(formData, "stampsGoal") || "8");
   const stampsGoal = Number.isFinite(stampsGoalRaw)
@@ -187,7 +187,7 @@ export async function activatePlan(
       promoTitle: promoTitle || null,
       promoMessage: promoMessage || null,
       promoActive: promoActive && hasLocation,
-      plan: plan.id,
+      plan: "unico",
       pricePerMonth: plan.price,
       status: "prueba",
       stampsGoal,
@@ -211,7 +211,7 @@ export async function activatePlan(
     email: normalizedEmail,
     phone: phone || null,
     city: city || null,
-    plan: plan.id,
+    plan: "unico",
     message: `Alta self-service desde la web. Meta: ${stampsGoal} sellos. Geocerca: ${
       hasLocation ? `${radius} m` : "sin ubicación"
     }.`,
@@ -232,7 +232,7 @@ export async function sendLead(_prev: FormState, formData: FormData): Promise<Fo
   const email = text(formData, "email");
   const phone = text(formData, "phone");
   const city = text(formData, "city");
-  const plan = text(formData, "plan") || "esencial";
+  const plan = text(formData, "plan") || "unico";
   const message = text(formData, "message");
 
   if (name.length < 3) return { ok: false, error: "Escribe tu nombre." };
@@ -245,7 +245,7 @@ export async function sendLead(_prev: FormState, formData: FormData): Promise<Fo
     email,
     phone: phone || null,
     city: city || null,
-    plan: getPlan(plan).id,
+    plan: "unico",
     message: message || null,
   });
 
@@ -407,6 +407,10 @@ export async function setRestaurantStatus(formData: FormData): Promise<void> {
   revalidatePath("/admin/panel");
 }
 
+/**
+ * Unifica cualquier cuenta en el plan único con todo incluido.
+ * Conserva la firma original para no romper los llamadores.
+ */
 export async function setRestaurantPlan(formData: FormData): Promise<void> {
   await requireAdmin();
   const id = Number(text(formData, "id"));
@@ -414,7 +418,7 @@ export async function setRestaurantPlan(formData: FormData): Promise<void> {
   if (!id) return;
   await db
     .update(restaurants)
-    .set({ plan: plan.id, pricePerMonth: plan.price })
+    .set({ plan: "unico", pricePerMonth: plan.price })
     .where(eq(restaurants.id, id));
   revalidatePath("/admin/panel");
 }
@@ -464,7 +468,7 @@ export async function createRestaurant(
     passwordHash: password.length >= 8 ? hashPassword(password) : null,
     phone: text(formData, "phone") || null,
     city: text(formData, "city") || null,
-    plan: plan.id,
+    plan: "unico",
     pricePerMonth: plan.price,
     status: text(formData, "status") || "prueba",
     rewardName: text(formData, "rewardName") || "Postre o bebida gratis",

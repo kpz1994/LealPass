@@ -9,7 +9,7 @@ import {
   validateCode,
   type FormState,
 } from "@/app/actions";
-import { formatMoney, PLAN_LIST } from "@/lib/plans";
+import { DEFAULT_PLAN, formatMoney, PLAN_LIST } from "@/lib/plans";
 import LocationPicker from "@/components/location-picker";
 
 const initial: FormState = { ok: false };
@@ -121,7 +121,7 @@ export function JoinForm({
 
 /* ---------------------------------------------------------------- */
 
-export function LeadForm({ defaultPlan = "esencial" }: { defaultPlan?: string }) {
+export function LeadForm({ defaultPlan = DEFAULT_PLAN.id }: { defaultPlan?: string }) {
   const [state, formAction, pending] = useActionState(sendLead, initial);
 
   return (
@@ -190,35 +190,30 @@ export function LeadForm({ defaultPlan = "esencial" }: { defaultPlan?: string })
 
 /* ---------------------------------------------------------------- */
 
-export function ActivateForm({ defaultPlan = "esencial" }: { defaultPlan?: string }) {
+export function ActivateForm({ defaultPlan = DEFAULT_PLAN.id }: { defaultPlan?: string }) {
   const [state, formAction, pending] = useActionState(activatePlan, initial);
-  const selectedPlan = defaultPlan;
+  const selectedPlan = DEFAULT_PLAN.id;
+  const plan = DEFAULT_PLAN;
 
   return (
     <form action={formAction} className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-2">
-        {PLAN_LIST.map((plan) => (
-          <label
-            key={plan.id}
-            className="cursor-pointer rounded-2xl border border-white/12 bg-white/[0.03] p-4 transition hover:border-brand-400/50 has-checked:border-brand-500 has-checked:bg-brand-500/10"
-          >
-            <div className="flex items-center justify-between">
-              <span className="font-display font-bold">{plan.name}</span>
-              <input
-                type="radio"
-                name="plan"
-                value={plan.id}
-                defaultChecked={defaultPlan === plan.id}
-                className="h-4 w-4 accent-brand-500"
-              />
-            </div>
-            <p className="mt-1 font-display text-xl font-extrabold">
-              {formatMoney(plan.price)}
-              <span className="text-xs font-medium text-white/50"> /mes</span>
+      <div className="rounded-2xl border border-brand-500/50 bg-brand-500/10 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="chip !text-brand-200">{plan.badge}</span>
+            <p className="mt-2 font-display text-lg font-bold">
+              Plan {plan.name} · todo incluido
             </p>
-            <p className="mt-1 text-xs text-white/55">{plan.limits.locations} · {plan.limits.members}</p>
-          </label>
-        ))}
+            <p className="mt-1 text-xs text-white/60">
+              {plan.limits.locations} · {plan.limits.members} · {plan.limits.radius}
+            </p>
+          </div>
+          <p className="font-display text-3xl font-extrabold">
+            {formatMoney(plan.price)}
+            <span className="text-xs font-medium text-white/50"> /mes</span>
+          </p>
+        </div>
+        <input type="hidden" name="plan" value={plan.id} />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

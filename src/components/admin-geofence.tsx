@@ -34,8 +34,7 @@ export function AdminGeofenceForm({ restaurant }: { restaurant: RestaurantLite }
         <div>
           <p className="font-display text-sm font-bold">{restaurant.name}</p>
           <p className="text-[11px] text-white/45">
-            Plan {restaurant.plan === "pro" ? "Pro" : "Esencial"} · máx{" "}
-            {formatDistance(maxRadius)}
+            Plan LealPass · máx {formatDistance(maxRadius)}
           </p>
         </div>
         <span

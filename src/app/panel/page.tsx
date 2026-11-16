@@ -17,7 +17,13 @@ import {
 import { AdminGeofenceForm, AdminPromotionForm } from "@/components/admin-geofence";
 import PasswordForm from "@/components/password-form";
 import { requireRestaurantSession } from "@/lib/auth";
-import { formatDateTime, formatMoney, formatNumber, getPlan } from "@/lib/plans";
+import {
+  formatDateTime,
+  formatMoney,
+  formatNumber,
+  getPlan,
+  maxRadiusFor,
+} from "@/lib/plans";
 import { formatDistance } from "@/lib/geo";
 
 export const dynamic = "force-dynamic";
@@ -239,7 +245,7 @@ export default async function RestaurantPanelPage() {
             <h2 className="font-display text-xl font-bold">Mi local y geocerca</h2>
             <p className="text-sm text-white/55">
               Define el radio donde tus clientes reciben la notificación en la pantalla de bloqueo.
-              Máximo del plan {plan.name}: {formatDistance(plan.id === "pro" ? 5000 : 500)}.
+              Máximo de geocerca por local: {formatDistance(maxRadiusFor(restaurant.plan))}.
             </p>
           </div>
           <div className="grid gap-4 lg:grid-cols-2">

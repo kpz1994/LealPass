@@ -9,7 +9,7 @@ Producto de **Dev Media Chile**. Tarjetas de sellos digitales que viven en **App
 | **[FIREBASE.md](./FIREBASE.md)** | Desplegar en Firebase App Hosting + base de datos |
 | `README.md` (este archivo) | Instalación local, credenciales y Supabase |
 
-- Sitio público: landing con vídeo, planes de **$30.000** y **$60.000 CLP/mes**.
+- Sitio público: landing con vídeo y un **único plan de $30.000 CLP/mes con todo incluido**.
 - Cuentas de restaurante: **correo + contraseña**, con su propio panel en `/panel`.
 - Panel de administración (equipo LealPass): `/admin`, contraseña **`23091994`**.
 
@@ -253,8 +253,7 @@ Supabase.
 
 ## 6. Cómo funciona la geocerca
 
-1. El restaurante guarda dirección, latitud, longitud y **radio** (50 m a 500 m en Esencial,
-   hasta 5 km en Pro).
+1. El restaurante guarda dirección, latitud, longitud y **radio** (50 m a 5 km).
 2. El pase enviado a las Wallets incluye `locations` + `maxDistance` + `relevantText`, así
    **Apple Wallet y Google Wallet muestran la promoción en la pantalla de bloqueo**.
 3. `POST /api/geofence` calcula la distancia con **Haversine**, revisa todos los locales donde la

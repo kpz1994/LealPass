@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { createRestaurant, type FormState } from "@/app/actions";
-import { formatMoney, PLAN_LIST } from "@/lib/plans";
+import { DEFAULT_PLAN } from "@/lib/plans";
 
 export default function AdminNewRestaurant() {
   const [state, formAction, pending] = useActionState<FormState, FormData>(createRestaurant, {
@@ -52,13 +52,13 @@ export default function AdminNewRestaurant() {
           <label className="label" htmlFor="nr-plan">
             Plan
           </label>
-          <select id="nr-plan" name="plan" className="field" defaultValue="esencial">
-            {PLAN_LIST.map((plan) => (
-              <option key={plan.id} value={plan.id} className="bg-ink-900">
-                {plan.name} · {formatMoney(plan.price)}
-              </option>
-            ))}
-          </select>
+          <input
+            id="nr-plan"
+            value="LealPass · todo incluido"
+            readOnly
+            className="field !text-white/70"
+          />
+          <input type="hidden" name="plan" value={DEFAULT_PLAN.id} />
         </div>
         <div>
           <label className="label" htmlFor="nr-status">

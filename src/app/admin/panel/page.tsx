@@ -652,37 +652,17 @@ export default async function AdminPanelPage() {
                       </form>
                     </td>
                     <td className="py-4 pr-4">
-                      <form
-                        action={setRestaurantPlan}
-                        className="flex items-center gap-2"
-                      >
-                        <input
-                          type="hidden"
-                          name="id"
-                          value={row.restaurant.id}
-                        />
-                        <select
-                          name="plan"
-                          defaultValue={row.restaurant.plan}
-                          className="field !w-auto !px-2 !py-1.5 !text-xs"
-                        >
-                          <option value="esencial" className="bg-ink-900">
-                            Esencial
-                          </option>
-                          <option value="pro" className="bg-ink-900">
-                            Pro
-                          </option>
-                        </select>
-                        <button
-                          type="submit"
-                          className="rounded-lg border border-white/15 px-2.5 py-1.5 text-[11px] font-semibold text-white/70 hover:bg-white/10"
-                        >
-                          OK
-                        </button>
-                      </form>
-                      <p className="mt-1 text-[11px] text-white/45">
-                        {formatMoney(row.restaurant.pricePerMonth)}/mes
-                      </p>
+                      <div>
+                        <p className="text-sm font-semibold">
+                          {getPlan(row.restaurant.plan).name}
+                        </p>
+                        <p className="text-[10px] uppercase tracking-widest text-white/35">
+                          único plan · todo incluido
+                        </p>
+                      </div>
+                       <p className="mt-1 text-[11px] text-white/45">
+                         {formatMoney(row.restaurant.pricePerMonth)}/mes
+                       </p>
                     </td>
                     <td className="py-4 pr-4">
                       <StatusBadge status={row.restaurant.status} />

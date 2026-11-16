@@ -520,64 +520,58 @@ export function Pricing() {
             eyebrow="Planes"
             title={
               <>
-                Dos planes, <span className="text-gradient">precio fijo</span>
+                Un plan, <span className="text-gradient">todo incluido</span>
               </>
             }
-            description="Sin costo de instalación, sin contratos de permanencia y sin cobros por miembro. Actualiza o cancela cuando quieras."
+            description="Un solo precio de $30.000 CLP al mes con todas las funciones activadas. Sin costo de instalación, sin cobros por miembro y sin permanencia."
           />
         </Reveal>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          {PLAN_LIST.map((plan, index) => (
-            <Reveal key={plan.id} delay={index * 120}>
-              <div
-                className={`relative flex h-full flex-col rounded-[28px] p-8 transition duration-300 hover:-translate-y-1.5 ${
-                  plan.highlight
-                    ? "border-2 border-brand-500/60 bg-gradient-to-b from-brand-600/15 to-ink-900/70 shadow-[0_40px_100px_-45px_rgba(249,115,22,0.75)]"
-                    : "glass"
-                }`}
-              >
+        <div className="mt-14 grid gap-6">
+          {PLAN_LIST.map((plan) => (
+            <Reveal key={plan.id}>
+              <div className="relative flex h-full flex-col rounded-[28px] border-2 border-brand-500/60 bg-gradient-to-b from-brand-600/15 to-ink-900/70 p-8 shadow-[0_40px_100px_-45px_rgba(249,115,22,0.75)] transition duration-300 hover:-translate-y-1.5">
                 {plan.badge && (
                   <span className="absolute -top-3 left-8 rounded-full bg-gradient-to-r from-brand-400 to-brand-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-950">
                     {plan.badge}
                   </span>
                 )}
-                <h3 className="font-display text-2xl font-bold">{plan.name}</h3>
-                <p className="mt-2 text-sm text-white/60">{plan.tagline}</p>
-
-                <div className="mt-7 flex items-end gap-2">
-                  <span className="font-display text-5xl font-extrabold tracking-tight">
-                    {formatMoney(plan.price)}
-                  </span>
-                  <span className="pb-2 text-sm text-white/50">COP / mes</span>
-                </div>
-                <p className="mt-2 text-xs text-white/45">
-                  + IVA cuando aplique · {plan.limits.locations} · {plan.limits.members}
-                </p>
-
-                <Link
-                  href={`/activar?plan=${plan.id}`}
-                  className={`mt-7 ${plan.highlight ? "btn-primary" : "btn-ghost"} w-full`}
-                >
-                  Empezar con {plan.name}
-                </Link>
-
-                <ul className="mt-8 space-y-3 text-sm">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3 text-white/75">
-                      <span
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
-                          plan.highlight
-                            ? "bg-brand-500 text-ink-950"
-                            : "bg-white/10 text-brand-300"
-                        }`}
-                      >
-                        ✓
+                <div className="flex flex-wrap items-start justify-between gap-6">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-2xl font-bold">{plan.name}</h3>
+                    <p className="mt-2 max-w-md text-sm text-white/60">{plan.tagline}</p>
+                    <div className="mt-7 flex items-end gap-2">
+                      <span className="font-display text-5xl font-extrabold tracking-tight">
+                        {formatMoney(plan.price)}
                       </span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+                      <span className="pb-2 text-sm text-white/50">CLP / mes</span>
+                    </div>
+                    <p className="mt-2 text-xs text-white/45">
+                      + IVA cuando aplique · sin costo de instalación · cancela cuando quieras
+                    </p>
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {Object.values(plan.limits).map((limit) => (
+                        <span key={limit} className="chip !text-brand-200">
+                          {limit}
+                        </span>
+                      ))}
+                    </div>
+                    <Link href="/activar" className="btn-primary mt-8 w-full sm:w-auto sm:!px-10">
+                      Activar mi restaurante
+                    </Link>
+                  </div>
+
+                  <ul className="w-full space-y-2.5 text-sm sm:w-auto sm:min-w-[19rem]">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3 text-white/75">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-[10px] font-bold text-ink-950">
+                          ✓
+                        </span>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </Reveal>
           ))}
@@ -585,7 +579,7 @@ export function Pricing() {
 
         <Reveal>
           <p className="mt-10 text-center text-sm text-white/50">
-            ¿Cadena o franquicia con más de 5 sedes?{" "}
+            ¿Cadena o franquicia con más de 5 locales?{" "}
             <a href="#contacto" className="font-semibold text-brand-300 underline-offset-4 hover:underline">
               Pide una propuesta a la medida
             </a>
@@ -612,7 +606,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "Con el plan Pro activamos campañas por cumpleaños. Recuperamos a 240 clientes que no volvían en 60 días.",
+      "Con las campañas por cumpleaños recuperamos a 240 clientes que no volvían en 60 días. Todo va incluido en el precio.",
     name: "Laura Pardo",
     role: "Marketing · Verde Cruz, Cali",
   },
@@ -646,7 +640,7 @@ export function Testimonials() {
 const FAQS = [
   {
     q: "¿Cómo funcionan las notificaciones por cercanía?",
-    a: "En el panel defines el radio alrededor de tu local (desde 50 m y hasta 500 m en el plan Esencial o 5 km en el Pro). Cuando un cliente registrado con tu pase entra a ese radio, Apple Wallet o Google Wallet muestran la promoción en la pantalla de bloqueo y LealPass registra el aviso con la distancia. Funciona sin abrir ninguna app.",
+    a: "En el panel defines el radio alrededor de cada local (desde 50 m y hasta 5 km). Cuando un cliente registrado con tu pase entra a ese radio, Apple Wallet o Google Wallet muestran la promoción en la pantalla de bloqueo y LealPass registra el aviso con la distancia. Funciona sin abrir ninguna app.",
   },
   {
     q: "¿A quién se le envía la notificación?",
@@ -654,7 +648,7 @@ const FAQS = [
   },
   {
     q: "¿Puedo tener promociones distintas para cada local?",
-    a: "Sí. Cada local tiene su propia ubicación, su propio radio y sus promociones. En el plan Pro puedes crear campañas ilimitadas por cercanía, fecha o nivel de membresía.",
+    a: "Sí. Cada local tiene su propia ubicación, su propio radio y sus promociones. Puedes crear campañas ilimitadas por cercanía, fecha o nivel de membresía, todo incluido en el plan."
   },
   {
     q: "¿Mis clientes necesitan descargar una app?",
@@ -666,11 +660,11 @@ const FAQS = [
   },
   {
     q: "¿Qué incluye cada plan exactamente?",
-    a: "El plan Esencial ($30.000 al mes) cubre 1 sede, hasta 1.000 miembros, pases para Apple y Google Wallet, validación en caja, landing de alta y reportes básicos. El plan Pro ($60.000 al mes) agrega hasta 5 sedes, miembros ilimitados, niveles, campañas y cupones, notificaciones del pase, exportación CSV y API para tu POS.",
+    a: "El plan LealPass ($30.000 al mes) incluye todo: pases para Apple y Google Wallet, hasta 5 locales, miembros ilimitados, geocercas de hasta 5 km, notificaciones por cercanía, campañas ilimitadas, niveles de membresía, validación en caja, landing de alta, exportación CSV y API para tu POS. No hay funciones bloqueadas ni extras por pagar.",
   },
   {
     q: "¿Hay permanencia mínima?",
-    a: "No. Los dos planes son mes a mes, se pagan por anticipado y puedes cancelar cuando quieras desde el panel. También puedes cambiar de plan en cualquier momento.",
+    a: "No. El plan es mes a mes, se paga por anticipado y puedes cancelar cuando quieras desde el panel. Todas las funciones están incluidas desde el primer día."
   },
   {
     q: "¿Puedo usar mi propia marca?",

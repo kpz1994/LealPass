@@ -164,7 +164,7 @@ export default async function HomePage() {
                       Deja el papel y <span className="text-gradient">fideliza de verdad</span>
                     </>
                   }
-                  description="Cuéntanos cómo funciona tu restaurante y te enviamos una propuesta con el plan recomendado, la geocerca sugerida para tu local y la fecha de arranque. Atendemos de Arica a Punta Arenas."
+                  description="Cuéntanos cómo funciona tu restaurante y te enviamos una propuesta con la geocerca sugerida para tu local y la fecha de arranque. Atendemos de Arica a Punta Arenas."
                 />
                 <div className="mt-8 space-y-4 text-sm text-white/65">
                   <p>📧 hola@lealpass.cl</p>

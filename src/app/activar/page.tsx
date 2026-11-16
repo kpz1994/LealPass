@@ -32,28 +32,22 @@ export default async function ActivatePage({
               Apple Wallet y Google Wallet, y pantalla de validación para el personal.
             </p>
 
-            <div className="mt-8 space-y-3">
-              {PLAN_LIST.map((item) => (
-                <div
-                  key={item.id}
-                  className={`flex items-center justify-between rounded-2xl border p-4 ${
-                    item.id === selected.id
-                      ? "border-brand-500/60 bg-brand-500/10"
-                      : "border-white/10 bg-white/[0.03]"
-                  }`}
-                >
-                  <div>
-                    <p className="font-display font-bold">{item.name}</p>
-                    <p className="text-xs text-white/50">
-                      {item.limits.locations} · {item.limits.members}
-                    </p>
-                  </div>
-                  <p className="font-display text-lg font-extrabold">
-                    {formatMoney(item.price)}
-                    <span className="text-xs font-medium text-white/45"> /mes</span>
+            <div className="mt-8 rounded-2xl border border-brand-500/60 bg-brand-500/10 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="font-display font-bold">
+                    Plan {selected.name} · {selected.badge}
                   </p>
+                  <p className="mt-1 text-xs text-white/55">
+                    {selected.limits.locations} · {selected.limits.members}
+                  </p>
+                  <p className="mt-1 text-xs text-white/55">{selected.limits.radius}</p>
                 </div>
-              ))}
+                <p className="font-display text-2xl font-extrabold">
+                  {formatMoney(selected.price)}
+                  <span className="text-xs font-medium text-white/45"> /mes</span>
+                </p>
+              </div>
             </div>
 
             <ul className="mt-8 space-y-2.5 text-sm text-white/70">

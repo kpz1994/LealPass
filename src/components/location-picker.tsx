@@ -129,7 +129,7 @@ export default function LocationPicker({
             />
             <div className="mt-1 flex justify-between text-[10px] text-white/35">
               <span>50 m</span>
-              <span>Máximo del plan {plan === "pro" ? "Pro" : "Esencial"}: {formatDistance(maxRadius)}</span>
+              <span>Radio máximo permitido: {formatDistance(maxRadius)}</span>
             </div>
           </div>
 

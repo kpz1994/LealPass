@@ -28,7 +28,7 @@ export const restaurants = pgTable("restaurants", {
   promoTitle: text("promo_title"),
   promoMessage: text("promo_message"),
   promoActive: boolean("promo_active").notNull().default(false),
-  plan: text("plan").notNull().default("esencial"), // esencial | pro
+  plan: text("plan").notNull().default("unico"), // unico = todo incluido
   pricePerMonth: integer("price_per_month").notNull().default(30000),
   status: text("status").notNull().default("prueba"), // prueba | activo | pausado
   stampsGoal: integer("stamps_goal").notNull().default(8),
@@ -133,7 +133,7 @@ export const leads = pgTable("leads", {
   email: text("email").notNull(),
   phone: text("phone"),
   city: text("city"),
-  plan: text("plan").notNull().default("esencial"),
+  plan: text("plan").notNull().default("unico"),
   message: text("message"),
   status: text("status").notNull().default("nuevo"), // nuevo | contactado | ganado | perdido
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

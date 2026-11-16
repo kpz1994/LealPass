@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "LealPass · Fidelización para restaurantes con pase en Wallet | Dev Media Chile",
   description:
-    "Tarjetas de sellos digitales que viven en Apple Wallet y Google Wallet, con notificaciones por geocerca alrededor de tu local. Producto chileno de Dev Media Chile. Planes desde $30.000 CLP al mes.",
+    "Tarjetas de sellos digitales que viven en Apple Wallet y Google Wallet, con notificaciones por geocerca alrededor de tu local. Producto chileno de Dev Media Chile. Un solo plan de $30.000 CLP al mes con todo incluido.",
   keywords: [
     "fidelización restaurantes Chile",
     "Apple Wallet",

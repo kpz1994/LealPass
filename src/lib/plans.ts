@@ -1,11 +1,19 @@
-export type PlanId = "esencial" | "pro";
+/**
+ * LealPass maneja un único plan con todo incluido.
+ *
+ * Mantenemos el identificador "pro" internamente y la compatibilidad con los
+ * valores históricos ("esencial", "pro") para que las cuentas ya registradas
+ * sigan funcionando sin migración de datos.
+ */
+
+export type PlanId = "unico";
 
 export type Plan = {
   id: PlanId;
   name: string;
   price: number;
   tagline: string;
-  highlight?: boolean;
+  highlight: boolean;
   badge?: string;
   limits: {
     locations: string;
@@ -17,35 +25,13 @@ export type Plan = {
 };
 
 export const PLANS: Record<PlanId, Plan> = {
-  esencial: {
-    id: "esencial",
-    name: "Esencial",
+  unico: {
+    id: "unico",
+    name: "LealPass",
     price: 30000,
-    tagline: "Para restaurantes que arrancan su programa de fidelización.",
-    limits: {
-      locations: "1 local",
-      members: "Hasta 1.000 miembros",
-      campaigns: "1 campaña activa",
-      radius: "Geocerca de hasta 500 m",
-    },
-    features: [
-      "Pases digitales para Apple Wallet y Google Wallet",
-      "Tarjeta de sellos con recompensa configurable",
-      "Geocerca de hasta 500 m alrededor de tu local",
-      "Notificaciones de promoción al entrar al radio",
-      "Validación en caja con código QR o código corto",
-      "Landing propia para captar miembros (tuurl.cl/tu-restaurante)",
-      "Reportes básicos de visitas y miembros",
-      "Soporte en español en menos de 24 h",
-    ],
-  },
-  pro: {
-    id: "pro",
-    name: "Pro",
-    price: 60000,
-    tagline: "Para marcas con varios locales y marketing de repetición.",
+    tagline: "Todo incluido para tu restaurante, sin sorpresas en la factura.",
     highlight: true,
-    badge: "Más elegido",
+    badge: "Todo incluido",
     limits: {
       locations: "Hasta 5 locales",
       members: "Miembros ilimitados",
@@ -53,24 +39,35 @@ export const PLANS: Record<PlanId, Plan> = {
       radius: "Geocercas de hasta 5 km",
     },
     features: [
-      "Todo lo del plan Esencial",
-      "Multi-local con reportes por punto de venta",
+      "Pases digitales para Apple Wallet y Google Wallet",
+      "Tarjeta de sellos con recompensa configurable",
+      "Hasta 5 locales con reportes por punto de venta",
+      "Miembros ilimitados",
       "Geocercas de hasta 5 km por cada local",
+      "Notificaciones de promoción al entrar al radio",
       "Campañas ilimitadas por cercanía, fecha y nivel",
       "Niveles de membresía (Bronce, Plata, Oro) y premios escalonados",
+      "Validación en caja con código QR o código corto",
+      "Landing propia para captar miembros (tuurl.cl/tu-restaurante)",
       "Notificaciones push del pase (novedades en la Wallet)",
       "Exportación CSV y API para tu POS",
       "Panel de staff con accesos ilimitados",
-      "Soporte prioritario por WhatsApp",
+      "Soporte prioritario por WhatsApp en español",
     ],
   },
 };
 
-export const PLAN_LIST: Plan[] = [PLANS.esencial, PLANS.pro];
+export const PLAN_LIST: Plan[] = [PLANS.unico];
 
-export function getPlan(id: string | null | undefined): Plan {
-  if (id === "pro") return PLANS.pro;
-  return PLANS.esencial;
+export const DEFAULT_PLAN: Plan = PLANS.unico;
+
+/**
+ * Devuelve el plan. Ignora el identificador recibido: siempre hay un solo plan
+ * con todas las opciones incluidas. Se mantiene la firma para no romper los
+ * llamadores existentes.
+ */
+export function getPlan(_id?: string | null): Plan {
+  return PLANS.unico;
 }
 
 export const CURRENCY = "CLP";
@@ -109,11 +106,9 @@ export function formatDateTime(value: Date | string | null | undefined): string 
   }).format(date);
 }
 
-export const MAX_RADIUS_BY_PLAN: Record<PlanId, number> = {
-  esencial: 500,
-  pro: 5000,
-};
+/** Radio máximo de geocerca por local: unificado para todos. */
+export const MAX_RADIUS = 5000;
 
-export function maxRadiusFor(planId: string | null | undefined): number {
-  return planId === "pro" ? MAX_RADIUS_BY_PLAN.pro : MAX_RADIUS_BY_PLAN.esencial;
+export function maxRadiusFor(_planId?: string | null): number {
+  return MAX_RADIUS;
 }
