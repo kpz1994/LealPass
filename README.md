@@ -298,4 +298,3 @@ src/
 ---
 
 © Dev Media Chile · Coquimbo, Chile · hola@lealpass.cl
-# prueba temporal
