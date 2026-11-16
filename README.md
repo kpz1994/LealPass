@@ -297,4 +297,4 @@ src/
 
 ---
 
-© Dev Media Chile SpA · Santiago de Chile · hola@lealpass.cl
+© Dev Media Chile · Coquimbo, Chile · hola@lealpass.cl

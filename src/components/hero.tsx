@@ -88,7 +88,7 @@ export default function Hero({ stats }: HeroProps) {
             Desde <span className="font-semibold text-white/80">$30.000 CLP/mes</span>. Sin
             contratos, cancela cuando quieras.{" "}
             <span className="text-white/35">
-              Producto chileno creado por Dev Media Chile 🇨🇱
+              Producto chileno creado por Dev Media Chile · Coquimbo 🇨🇱
             </span>
           </p>
         </div>

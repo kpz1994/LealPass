@@ -387,4 +387,4 @@ git ls-files                        # archivos que el repo controla
 
 ---
 
-© Dev Media Chile SpA · Santiago de Chile · hola@lealpass.cl
+© Dev Media Chile · Coquimbo, Chile · hola@lealpass.cl

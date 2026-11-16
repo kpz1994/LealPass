@@ -376,8 +376,8 @@ const FEATURES = [
   },
   {
     icon: "🏆",
-    title: "Niveles y recompensas",
-    body: "Bronce, Plata y Oro con premios distintos para premiar a quien más gasta en tu mesa.",
+    title: "Recompensas que fidelizan",
+    body: "Define el premio que quieras dar: un postre, un café o un plato. Sirve igual para el cliente de la esquina que para el que viene cada semana.",
   },
   {
     icon: "📈",
@@ -451,7 +451,6 @@ export function DashboardPreview() {
                 {[
                   "Ranking de clientes frecuentes por sede",
                   "Alertas de clientes inactivos a 30 días",
-                  "Exportación CSV y API para tu POS",
                   "Roles para administrador, gerente y cajero",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
@@ -660,7 +659,7 @@ const FAQS = [
   },
   {
     q: "¿Qué incluye cada plan exactamente?",
-    a: "El plan LealPass ($30.000 al mes) incluye todo: pases para Apple y Google Wallet, hasta 5 locales, miembros ilimitados, geocercas de hasta 5 km, notificaciones por cercanía, campañas ilimitadas, niveles de membresía, validación en caja, landing de alta, exportación CSV y API para tu POS. No hay funciones bloqueadas ni extras por pagar.",
+    a: "El plan LealPass ($30.000 al mes) incluye todo: pases para Apple y Google Wallet, hasta 5 locales, miembros ilimitados, geocercas de hasta 5 km, notificaciones por cercanía, campañas ilimitadas, validación en caja, landing de alta y reportes de visitas y canjes. No hay funciones bloqueadas ni extras por pagar.",
   },
   {
     q: "¿Hay permanencia mínima?",
@@ -727,7 +726,7 @@ export function SiteFooter() {
             Un producto de{" "}
             <span className="font-semibold text-white/70">Dev Media Chile</span> 🇨🇱
           </p>
-          <p className="mt-1 text-xs text-white/35">Santiago de Chile · Av. Apoquindo 4700, Las Condes</p>
+          <p className="mt-1 text-xs text-white/35">Dev Media Chile · Coquimbo, Chile</p>
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/40">Producto</p>
@@ -752,17 +751,26 @@ export function SiteFooter() {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/40">Contacto Chile</p>
           <ul className="mt-4 space-y-2 text-sm text-white/60">
             <li>hola@lealpass.cl</li>
-            <li>+56 9 5555 1234 (WhatsApp)</li>
-            <li>Santiago · Viña del Mar · Concepción</li>
+            <li>
+              <a
+                href="https://wa.me/56966952909"
+                className="hover:text-white"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                +56 9 6695 2909 (WhatsApp)
+              </a>
+            </li>
+            <li>Coquimbo · La Serena · Región de Coquimbo</li>
             <li>Lun a Vie 9:00 a 19:00 (hora de Chile)</li>
           </ul>
         </div>
       </div>
       <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-2 border-t border-white/10 px-5 pt-6 text-xs text-white/35 sm:flex-row sm:items-center sm:justify-between lg:px-8">
         <p>
-          © {new Date().getFullYear()} LealPass · Dev Media Chile SpA. Todos los derechos reservados.
+          © {new Date().getFullYear()} LealPass · Dev Media Chile. Todos los derechos reservados.
         </p>
-        <p>Desarrollado en Santiago de Chile con Next.js, PostgreSQL y café cortado.</p>
+        <p>Desarrollado por Dev Media Chile · Coquimbo, Chile</p>
       </div>
     </footer>
   );

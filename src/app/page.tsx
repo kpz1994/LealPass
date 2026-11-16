@@ -164,15 +164,27 @@ export default async function HomePage() {
                       Deja el papel y <span className="text-gradient">fideliza de verdad</span>
                     </>
                   }
-                  description="Cuéntanos cómo funciona tu restaurante y te enviamos una propuesta con la geocerca sugerida para tu local y la fecha de arranque. Atendemos de Arica a Punta Arenas."
+                  description="Cuéntanos cómo funciona tu restaurante y te enviamos una propuesta con la geocerca sugerida para tu local y la fecha de arranque. Atendemos todo Chile."
                 />
                 <div className="mt-8 space-y-4 text-sm text-white/65">
                   <p>📧 hola@lealpass.cl</p>
-                  <p>📱 +56 9 5555 1234 · WhatsApp</p>
+                  <p>
+                    📱{" "}
+                    <a
+                      href="https://wa.me/56966952909"
+                      className="underline-offset-4 hover:underline"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      +56 9 6695 2909
+                    </a>{" "}
+                    · WhatsApp
+                  </p>
+
                   <p>🕒 Lunes a viernes, 9:00 a 19:00 (hora de Chile)</p>
                   <p className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs text-white/55">
-                    <span className="font-semibold text-white/80">Dev Media Chile</span> · Av.
-                    Apoquindo 4700, Oficina 1203, Las Condes, Santiago.
+                    <span className="font-semibold text-white/80">Dev Media Chile</span> ·
+                    Coquimbo, Chile.
                   </p>
                 </div>
               </Reveal>
