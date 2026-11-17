@@ -5,8 +5,9 @@ Producto de **Dev Media Chile**. Tarjetas de sellos digitales que viven en **App
 
 | Guía | Para qué |
 |---|---|
-| **[GITHUB.md](./GITHUB.md)** | Subir el código a GitHub y conectar el deploy automático |
-| **[FIREBASE.md](./FIREBASE.md)** | Desplegar en Firebase App Hosting + base de datos |
+| **[VERCEL.md](./VERCEL.md)** | Publicar la web y que cada `git push` la actualice solo |
+| **[GITHUB.md](./GITHUB.md)** | Subir el código a GitHub |
+| **[FIREBASE.md](./FIREBASE.md)** | Desplegar en Firebase App Hosting |
 | `README.md` (este archivo) | Instalación local, credenciales y Supabase |
 
 - Sitio público: landing con vídeo y un **único plan de $30.000 CLP/mes con todo incluido**.
