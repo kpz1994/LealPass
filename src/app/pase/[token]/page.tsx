@@ -27,8 +27,16 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
   };
 }
 
-export default async function PassPage({ params }: { params: Promise<{ token: string }> }) {
+export default async function PassPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ token: string }>;
+  searchParams: Promise<{ add?: string }>;
+}) {
   const { token } = await params;
+  const { add } = await searchParams;
+  const autoPlatform = add === "apple" || add === "google" ? add : undefined;
 
   const [row] = await db
     .select({ member: members, restaurant: restaurants })
@@ -144,7 +152,11 @@ export default async function PassPage({ params }: { params: Promise<{ token: st
             )}
           </div>
 
-          <WalletButtons token={member.passToken} brandColor={restaurant.brandColor} />
+          <WalletButtons
+              token={member.passToken}
+              brandColor={restaurant.brandColor}
+              autoPlatform={autoPlatform}
+            />
 
           <ProximityCheck
             token={member.passToken}

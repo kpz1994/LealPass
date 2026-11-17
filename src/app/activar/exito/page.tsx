@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
@@ -6,6 +7,7 @@ import { restaurants } from "@/db/schema";
 import SiteNav from "@/components/site-nav";
 import Reveal from "@/components/reveal";
 import { SiteFooter } from "@/components/sections";
+import QRCode from "qrcode";
 import { getPlan, formatMoney } from "@/lib/plans";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +28,19 @@ export default async function ActivateSuccessPage({
 
   if (!restaurant) notFound();
   const plan = getPlan(restaurant.plan);
+
+  // URL pública de alta del local + QR para imprimir y pegar en el local.
+  const h = await headers();
+  const host = h.get("host") ?? "localhost:3000";
+  const proto = h.get("x-forwarded-proto") ?? "http";
+  const joinUrl = `${proto}://${host}/j/${restaurant.slug}`;
+  const qrSvg = await QRCode.toString(joinUrl, {
+    type: "svg",
+    margin: 1,
+    width: 240,
+    errorCorrectionLevel: "M",
+    color: { dark: "#0b0a0f", light: "#ffffff" },
+  });
 
   const links = [
     {
@@ -95,7 +110,36 @@ export default async function ActivateSuccessPage({
               ))}
             </div>
 
-            <div className="mt-10 space-y-3">
+            <div className="mt-10 rounded-[28px] border border-brand-500/50 bg-brand-500/10 p-6">
+              <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
+                <div className="mx-auto rounded-2xl bg-white p-3 shadow-lg">
+                  <div
+                    className="h-40 w-40 [&>svg]:h-full [&>svg]:w-full"
+                    dangerouslySetInnerHTML={{ __html: qrSvg }}
+                  />
+                </div>
+                <div className="min-w-0">
+                  <span className="chip !text-brand-200">QR para tu local</span>
+                  <h2 className="mt-3 font-display text-lg font-bold">
+                    Imprímelo y pégalo donde atiendes
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">
+                    Tus clientes escanean este código, dejan su nombre y quedan
+                    registrados en tu programa con su primer sello. Funciona sin
+                    descargar ninguna app.
+                  </p>
+                  <p className="mt-3 break-all font-mono text-xs text-brand-200">
+                    {joinUrl}
+                  </p>
+                  <p className="mt-2 text-[11px] text-white/40">
+                    Consejo: imprímelo en una cartulina para el mostrador o en la
+                    carta, y guárdalo también en tu panel.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 space-y-3">
               {links.map((link) => (
                 <Link
                   key={link.href}

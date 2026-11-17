@@ -1,19 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Platform = "apple" | "google";
 
 export default function WalletButtons({
   token,
   brandColor,
+  autoPlatform,
 }: {
   token: string;
   brandColor: string;
+  autoPlatform?: "apple" | "google";
 }) {
   const [status, setStatus] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState<Record<string, boolean>>({});
   const [copied, setCopied] = useState(false);
+
+  // Instalación automática: si el cliente llegó desde su registro en iOS o
+  // Android, pedimos guardar el pase en esa Wallet sin que tenga que elegir.
+  useEffect(() => {
+    if (!autoPlatform) return;
+    const timer = setTimeout(() => {
+      void install(autoPlatform);
+    }, 700);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlatform]);
 
   async function install(platform: Platform) {
     setLoading((prev) => ({ ...prev, [platform]: true }));

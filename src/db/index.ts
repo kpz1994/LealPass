@@ -2,16 +2,16 @@ import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 
 /**
- * Conexión a PostgreSQL con inicialización PEREZOSA (lazy).
+ * Conexión a PostgreSQL.
  *
- * ¿Por qué? Durante el build (Cloud Build de Firebase, Vercel, etc.) Next.js
- * importa los módulos para recolectar los datos de las páginas, pero no
- * ejecuta consultas. Si creábamos el Pool al cargar el módulo, el build
- * fallaba con "DATABASE_URL is required" aunque la variable estuviera
- * correctamente configurada como secreto solo de RUNTIME.
+ * En runtime (producción y local con .env) creamos el pool y el cliente
+ * Drizzle REALES al importar el módulo. Usar un Proxy aquí rompía las Server
+ * Actions con "Error: Connection closed." (HTTP 500): Drizzle depende de la
+ * identidad de `this` en sus query builders y un Proxy se la cambia.
  *
- * Con este enfoque la cadena de conexión solo se lee la primera vez que se
- * hace una consulta real.
+ * Si DATABASE_URL no existe (fase de build en Cloud Build/Vercel, donde la
+ * variable es un secreto solo de RUNTIME) caemos a un Proxy perezoso que solo
+ * se activa si alguien consulta la base. Así el build nunca falla.
  */
 
 const globalForDb = globalThis as typeof globalThis & {
@@ -19,67 +19,76 @@ const globalForDb = globalThis as typeof globalThis & {
   __lealpassDb?: NodePgDatabase;
 };
 
-/**
- * Detecta si la conexión necesita SSL.
- * - Local (localhost / 127.0.0.1 / socket interno) nunca usa SSL.
- * - Proveedores gestionados (Supabase, Neon, Cloud SQL, Railway) sí lo requieren.
- */
 function needsSsl(url: string): boolean {
   try {
     const { hostname, searchParams } = new URL(url);
     const local = ["localhost", "127.0.0.1", "::1", "postgres", "db"];
     if (local.includes(hostname)) return false;
-    const mode = searchParams.get("sslmode");
-    if (mode === "disable") return false;
+    if (searchParams.get("sslmode") === "disable") return false;
     return true;
   } catch {
-    // Cadena sin formato URL (por ejemplo un socket de Unix): sin SSL.
     return false;
   }
 }
 
-export function getPool(): Pool {
-  if (globalForDb.__lealpassPool) return globalForDb.__lealpassPool;
-
-  const databaseUrl = process.env.DATABASE_URL;
-  if (!databaseUrl) {
-    throw new Error(
-      "DATABASE_URL no está definida. Configúrala en tu .env local o como " +
-        "secreto de App Hosting (lealpass-database-url).",
-    );
-  }
-
+function buildPool(databaseUrl: string): Pool {
   const pool = new Pool({
     connectionString: databaseUrl,
-    // En proveedores gestionados el certificado es público pero el canal debe ir cifrado.
+    // Proveedores gestionados (Supabase, Cloud SQL): canal cifrado obligatorio.
     ssl: needsSsl(databaseUrl) ? { rejectUnauthorized: false } : undefined,
-    // Evita "too many connections" en poolers como el de Supabase (PgBouncer).
+    // Evita "too many connections" con poolers como el de Supabase (PgBouncer).
     max: 5,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 15_000,
     keepAlive: true,
-    allowExitOnIdle: false,
   });
 
   pool.on("error", (error) => {
-    console.error("[db] error inesperado en el pool de conexiones:", error.message);
+    console.error("[db] error del pool de conexiones:", error.message);
   });
 
-  globalForDb.__lealpassPool = pool;
   return pool;
 }
 
+const databaseUrl = process.env.DATABASE_URL;
+
+/** Pool real, o undefined durante el build sin variables. */
+const pool: Pool | undefined = databaseUrl
+  ? (globalForDb.__lealpassPool ??= buildPool(databaseUrl))
+  : undefined;
+
+/** Cliente Drizzle real, o undefined durante el build sin variables. */
+const realDb: NodePgDatabase | undefined = pool
+  ? (globalForDb.__lealpassDb ??= drizzle(pool))
+  : undefined;
+
+function lazyDb(): NodePgDatabase {
+  const url = process.env.DATABASE_URL;
+  if (!url) {
+    throw new Error(
+      "DATABASE_URL no está definida. Configúrala en .env o como secreto de App Hosting.",
+    );
+  }
+  if (!globalForDb.__lealpassPool) globalForDb.__lealpassPool = buildPool(url);
+  if (!globalForDb.__lealpassDb) {
+    globalForDb.__lealpassDb = drizzle(globalForDb.__lealpassPool);
+  }
+  return globalForDb.__lealpassDb;
+}
+
 /**
- * Cliente Drizzle. Es un Proxy que crea la conexión real solo cuando se usa
- * por primera vez, de modo que importarlo nunca lanza error.
+ * Exporta la instancia que usan toda la app. En runtime es el objeto real de
+ * Drizzle (sin Proxy); solo en un build sin variables se envuelve perezoso.
  */
-export const db: NodePgDatabase = new Proxy({} as NodePgDatabase, {
-  get(_target, property, receiver) {
-    if (!globalForDb.__lealpassDb) {
-      globalForDb.__lealpassDb = drizzle(getPool());
-    }
-    const instance = globalForDb.__lealpassDb;
-    const value = Reflect.get(instance as object, property, receiver);
-    return typeof value === "function" ? value.bind(instance) : value;
-  },
-});
+export const db: NodePgDatabase =
+  realDb ??
+  (new Proxy({} as NodePgDatabase, {
+    get(_target, property) {
+      const instance = lazyDb();
+      const value = (instance as unknown as Record<string | symbol, unknown>)[property];
+      return typeof value === "function" ? value.bind(instance) : value;
+    },
+  }) as NodePgDatabase);
+
+/** Utilidades expuestas para diagnósticos y healthcheck. */
+export { pool, needsSsl };

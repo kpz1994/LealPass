@@ -6,16 +6,7 @@ const HERO_VIDEO =
 const HERO_POSTER =
   "https://images.pexels.com/videos/3769032/pexels-photo-3769032.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600";
 
-type HeroProps = {
-  stats: {
-    restaurants: number;
-    members: number;
-    stamps: number;
-    walletInstalls: number;
-  };
-};
-
-export default function Hero({ stats }: HeroProps) {
+export default function Hero() {
   return (
     <section className="relative isolate min-h-[100svh] overflow-hidden">
       <video
@@ -66,25 +57,7 @@ export default function Hero({ stats }: HeroProps) {
             </a>
           </div>
 
-          <dl className="mt-12 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
-            {[
-              { label: "Restaurantes", value: stats.restaurants },
-              { label: "Miembros activos", value: stats.members },
-              { label: "Sellos canjeados", value: stats.stamps },
-              { label: "Pases en Wallet", value: stats.walletInstalls },
-            ].map((item) => (
-              <div key={item.label}>
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/40">
-                  {item.label}
-                </dt>
-                <dd className="mt-1 font-display text-2xl font-bold text-white">
-                  {item.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <p className="mt-8 text-sm text-white/45">
+          <p className="mt-10 text-sm text-white/45">
             Desde <span className="font-semibold text-white/80">$30.000 CLP/mes</span>. Sin
             contratos, cancela cuando quieras.{" "}
             <span className="text-white/35">
@@ -95,20 +68,6 @@ export default function Hero({ stats }: HeroProps) {
 
         <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
           <div className="absolute -inset-6 -z-10 rounded-[40px] bg-gradient-to-br from-brand-500/25 via-transparent to-mint-500/20 blur-2xl" />
-          <div
-            className="absolute -right-6 top-8 hidden animate-float rounded-2xl border border-white/15 bg-ink-900/90 px-4 py-3 text-xs shadow-xl backdrop-blur lg:block"
-            style={{ animationDelay: "0.8s" }}
-          >
-            <p className="font-semibold text-white">+38% de visitas repetidas</p>
-            <p className="text-white/50">promedio en 90 días</p>
-          </div>
-          <div
-            className="absolute -left-8 bottom-12 hidden animate-float rounded-2xl border border-white/15 bg-ink-900/90 px-4 py-3 text-xs shadow-xl backdrop-blur lg:block"
-            style={{ animationDelay: "1.6s" }}
-          >
-            <p className="font-semibold text-white">Sello en 3 segundos</p>
-            <p className="text-white/50">sin app, sin papel</p>
-          </div>
           <PassVisual
             restaurantName="Casa Fuego"
             rewardName="Postre de la casa gratis"

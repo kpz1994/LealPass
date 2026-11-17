@@ -16,6 +16,7 @@ import {
 } from "@/app/actions";
 import { AdminGeofenceForm, AdminPromotionForm } from "@/components/admin-geofence";
 import PasswordForm from "@/components/password-form";
+import OwnerStampForm from "@/components/owner-stamp-form";
 import { requireRestaurantSession } from "@/lib/auth";
 import {
   formatDateTime,
@@ -267,6 +268,8 @@ export default async function RestaurantPanelPage() {
               }}
             />
             <div className="space-y-4">
+              <OwnerStampForm goal={restaurant.stampsGoal} />
+
               <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
                 <p className="font-display text-sm font-bold">Promociones por cercanía</p>
                 <p className="mt-1 text-xs text-white/50">

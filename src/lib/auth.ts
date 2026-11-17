@@ -70,8 +70,20 @@ function adminSecret(): string {
   return process.env.ADMIN_SESSION_SECRET ?? `lealpass::admin::${adminPassword()}`;
 }
 
-function adminSignature(): string {
-  return createHmac("sha256", adminSecret()).update("lealpass-admin").digest("hex");
+/**
+ * Firma la cookie de admin con una marca de tiempo (en bloques de
+ * ADMIN_IDLE_S segundos). Al validarla comparamos contra el bloque actual y
+ * el anterior: si la cookie pertenece a un bloque anterior al permitido, ya
+ * expiró y hay que volver a ingresar la contraseña.
+ */
+function adminSignature(atBlock: number = currentAdminBlock()): string {
+  return `${atBlock}.${createHmac("sha256", adminSecret())
+    .update(`lealpass-admin-${atBlock}`)
+    .digest("hex")}`;
+}
+
+function currentAdminBlock(): number {
+  return Math.floor(Date.now() / 1000 / ADMIN_IDLE_S);
 }
 
 export function checkAdminPassword(candidate: string): boolean {
@@ -81,13 +93,22 @@ export function checkAdminPassword(candidate: string): boolean {
   return timingSafeEqual(expected, given);
 }
 
+/**
+ * La sesión del panel de administración NO persiste: la cookie se crea sin
+ * `maxAge`, por lo que es una cookie de sesión. El navegador la descarta al
+ * cerrar la ventana, y en el servidor expira a los pocos minutos de
+ * inactividad. Resultado: cada vez que entras a /admin (o al volver tras
+ * salir) vuelve a pedir la contraseña 23091994.
+ */
+const ADMIN_IDLE_S = 60 * 10; // 10 minutos de inactividad
+
 export async function createAdminSession(): Promise<void> {
   const store = await cookies();
   store.set(ADMIN_COOKIE, adminSignature(), {
     httpOnly: true,
     sameSite: "lax",
     path: "/",
-    maxAge: SESSION_TTL_S,
+    // Sin maxAge => cookie de sesión: se borra al cerrar el navegador.
     secure: await isHttps(),
   });
 }
@@ -99,11 +120,41 @@ export async function destroyAdminSession(): Promise<void> {
 
 export async function isAdmin(): Promise<boolean> {
   const store = await cookies();
-  const value = store.get(ADMIN_COOKIE)?.value;
-  if (!value) return false;
-  const expected = adminSignature();
-  if (value.length !== expected.length) return false;
-  return timingSafeEqual(Buffer.from(value), Buffer.from(expected));
+  const raw = store.get(ADMIN_COOKIE)?.value;
+  if (!raw) return false;
+
+  const dot = raw.indexOf(".");
+  if (dot <= 0) return false;
+
+  const block = Number(raw.slice(0, dot));
+  if (!Number.isInteger(block) || block <= 0) return false;
+
+  // Solo aceptamos el bloque actual (y el inmediatamente anterior para no
+  // deslogar a mitad de uso). Todo lo demás está expirado.
+  const now = currentAdminBlock();
+  if (block !== now && block !== now - 1) return false;
+
+  const expected = adminSignature(block);
+  if (raw.length !== expected.length) return false;
+  if (!timingSafeEqual(Buffer.from(raw), Buffer.from(expected))) return false;
+
+  // Renovación deslizante: si estaba en el bloque anterior, la refrescamos al
+  // actual para que la sesión no caduque mientras el admin está trabajando.
+  if (block === now - 1) {
+    try {
+      const refreshed = adminSignature(now);
+      store.set(ADMIN_COOKIE, refreshed, {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        secure: await isHttps(),
+      });
+    } catch {
+      // En un render no se puede escribir cookies; no afecta la validación.
+    }
+  }
+
+  return true;
 }
 
 export async function requireAdmin(): Promise<void> {

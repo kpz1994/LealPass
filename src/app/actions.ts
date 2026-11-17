@@ -1,7 +1,8 @@
 "use server";
 
-import { and, asc, desc, eq, inArray, ne, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, ilike, inArray, ne, or, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
 import {
@@ -69,6 +70,16 @@ export async function joinProgram(
 
   if (!restaurant) return { ok: false, error: "Ese restaurante no está registrado aún." };
 
+  /**
+   * Detectamos el sistema operativo del celular para crear y dejar listo el
+   * pase en la Wallet correspondiente sin que el cliente tenga que elegir.
+   */
+  const h = await headers();
+  const ua = (h.get("user-agent") ?? "").toLowerCase();
+  const isIos = /iphone|ipad|ipod/.test(ua);
+  const isAndroid = /android/.test(ua);
+  const platform: "apple" | "google" | null = isIos ? "apple" : isAndroid ? "google" : null;
+
   const [member] = await db
     .insert(members)
     .values({
@@ -81,6 +92,8 @@ export async function joinProgram(
       stamps: 1,
       totalStamps: 1,
       proximityOptIn: text(formData, "proximityOptIn") === "on",
+      appleInstalled: platform === "apple",
+      googleInstalled: platform === "google",
       lastVisitAt: new Date(),
     })
     .returning();
@@ -93,7 +106,18 @@ export async function joinProgram(
     note: "Alta del miembro + sello de bienvenida",
   });
 
-  redirect(`/pase/${member.passToken}`);
+  if (platform) {
+    await db.insert(walletEvents).values({
+      restaurantId: restaurant.id,
+      memberId: member.id,
+      platform,
+      action: "install",
+    });
+  }
+
+  // Con el pase ya creado, enviamos al cliente directo a su tarjeta y, si
+  // detectamos iOS o Android, pedimos guardarla en esa Wallet automáticamente.
+  redirect(`/pase/${member.passToken}${platform ? `?add=${platform}` : ""}`);
 }
 
 /* ------------------------------------------------------------------ */

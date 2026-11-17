@@ -30,40 +30,6 @@ export function SectionHeading({
   );
 }
 
-export function LogoMarquee() {
-  const names = [
-    "Casa Fuego",
-    "Ramen Ichiban",
-    "Verde Cruz",
-    "Bruma Pizza",
-    "La Molienda",
-    "Sabor & Arte",
-    "Piqueo Bar",
-    "Terraza 47",
-  ];
-  return (
-    <section className="border-y border-white/10 bg-ink-900/60 py-6">
-      <div className="mx-auto flex max-w-7xl items-center gap-6 overflow-hidden px-5 lg:px-8">
-        <span className="hidden shrink-0 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/35 sm:block">
-          Ya fidelizan con LealPass
-        </span>
-        <div className="relative flex-1 overflow-hidden">
-          <div className="flex w-max animate-marquee gap-10">
-            {[...names, ...names].map((name, index) => (
-              <span
-                key={`${name}-${index}`}
-                className="font-display text-lg font-semibold text-white/30"
-              >
-                {name}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 const STEPS = [
   {
     n: "01",

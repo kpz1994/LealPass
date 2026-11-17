@@ -11,7 +11,6 @@ import {
   Faq,
   Features,
   HowItWorks,
-  LogoMarquee,
   Pricing,
   ProximitySection,
   SectionHeading,
@@ -74,15 +73,7 @@ export default async function HomePage() {
   return (
     <main className="relative">
       <SiteNav />
-      <Hero
-        stats={{
-          restaurants: stats.restaurants,
-          members: stats.members,
-          stamps: stats.rewards,
-          walletInstalls: stats.walletInstalls,
-        }}
-      />
-      <LogoMarquee />
+      <Hero />
       <HowItWorks />
       <WalletSection />
       <ProximitySection />
