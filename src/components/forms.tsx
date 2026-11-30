@@ -9,7 +9,7 @@ import {
   validateCode,
   type FormState,
 } from "@/app/actions";
-import { DEFAULT_PLAN, formatMoney, PLAN_LIST } from "@/lib/plans";
+import { DEFAULT_PLAN, formatMoney, IVA_RATE, PLAN_LIST } from "@/lib/plans";
 import LocationPicker from "@/components/location-picker";
 
 const initial: FormState = { ok: false };
@@ -164,7 +164,7 @@ export function LeadForm({ defaultPlan = DEFAULT_PLAN.id }: { defaultPlan?: stri
           <select id="lead-plan" name="plan" defaultValue={defaultPlan} className="field">
             {PLAN_LIST.map((plan) => (
               <option key={plan.id} value={plan.id} className="bg-ink-900">
-                {plan.name} · {formatMoney(plan.price)}/mes
+                {plan.name} · {formatMoney(plan.price)} + IVA
               </option>
             ))}
           </select>
@@ -208,10 +208,16 @@ export function ActivateForm({ defaultPlan = DEFAULT_PLAN.id }: { defaultPlan?: 
               {plan.limits.locations} · {plan.limits.members} · {plan.limits.radius}
             </p>
           </div>
-          <p className="font-display text-3xl font-extrabold">
-            {formatMoney(plan.price)}
-            <span className="text-xs font-medium text-white/50"> /mes</span>
-          </p>
+          <div className="text-right">
+            <p className="font-display text-3xl font-extrabold">
+              {formatMoney(plan.price)}
+              <span className="text-xs font-medium text-white/50"> /mes + IVA</span>
+            </p>
+            <p className="mt-1 text-[11px] text-white/55">
+              Total {formatMoney(plan.totalPrice)} con IVA{" "}
+              {Math.round(IVA_RATE * 100)}% incluido
+            </p>
+          </div>
         </div>
         <input type="hidden" name="plan" value={plan.id} />
       </div>

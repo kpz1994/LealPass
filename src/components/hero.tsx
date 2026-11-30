@@ -58,8 +58,8 @@ export default function Hero() {
           </div>
 
           <p className="mt-10 text-sm text-white/45">
-            Desde <span className="font-semibold text-white/80">$30.000 CLP/mes</span>. Sin
-            contratos, cancela cuando quieras.{" "}
+            <span className="font-semibold text-white/80">$30.000 CLP/mes + IVA</span>{" "}
+            (total $35.700 con IVA incluido). Sin contratos, cancela cuando quieras.{" "}
             <span className="text-white/35">
               Producto chileno creado por Dev Media Chile · Coquimbo 🇨🇱
             </span>

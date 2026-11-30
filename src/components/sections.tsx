@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/reveal";
 import PassVisual from "@/components/pass-visual";
-import { formatMoney, PLAN_LIST } from "@/lib/plans";
+import { formatMoney, IVA_RATE, PLAN_LIST } from "@/lib/plans";
 
 const SECTION_VIDEO =
   "https://videos.pexels.com/video-files/852299/852299-hd_1920_1080_30fps.mp4";
@@ -488,7 +488,7 @@ export function Pricing() {
                 Un plan, <span className="text-gradient">todo incluido</span>
               </>
             }
-            description="Un solo precio de $30.000 CLP al mes con todas las funciones activadas. Sin costo de instalación, sin cobros por miembro y sin permanencia."
+            description="Un solo precio de $30.000 CLP al mes + IVA, es decir $35.700 con el IVA incluido. Todas las funciones activadas, sin costo de instalación, sin cobros por miembro y sin permanencia."
           />
         </Reveal>
 
@@ -509,10 +509,21 @@ export function Pricing() {
                       <span className="font-display text-5xl font-extrabold tracking-tight">
                         {formatMoney(plan.price)}
                       </span>
-                      <span className="pb-2 text-sm text-white/50">CLP / mes</span>
+                      <span className="pb-2 text-sm text-white/50">
+                        CLP / mes + IVA
+                      </span>
                     </div>
-                    <p className="mt-2 text-xs text-white/45">
-                      + IVA cuando aplique · sin costo de instalación · cancela cuando quieras
+                    <p className="mt-3 rounded-xl bg-white/[0.06] px-3 py-2 text-xs text-white/70">
+                      Total que pagas:{" "}
+                      <span className="font-display text-sm font-bold text-white">
+                        {formatMoney(plan.totalPrice)}
+                      </span>{" "}
+                      / mes (IVA {Math.round(IVA_RATE * 100)}% incluido)
+                    </p>
+                    <p className="mt-2 text-[11px] text-white/40">
+                      Desglose: {formatMoney(plan.price)} neto +{" "}
+                      {formatMoney(plan.ivaAmount)} IVA · sin costo de instalación ·
+                      cancela cuando quieras
                     </p>
                     <div className="mt-6 flex flex-wrap gap-2">
                       {Object.values(plan.limits).map((limit) => (
@@ -625,7 +636,7 @@ const FAQS = [
   },
   {
     q: "¿Qué incluye cada plan exactamente?",
-    a: "El plan LealPass ($30.000 al mes) incluye todo: pases para Apple y Google Wallet, hasta 5 locales, miembros ilimitados, geocercas de hasta 5 km, notificaciones por cercanía, campañas ilimitadas, validación en caja, landing de alta y reportes de visitas y canjes. No hay funciones bloqueadas ni extras por pagar.",
+    a: "El plan LealPass cuesta $30.000 al mes más IVA. Con el IVA del 19% incluido, el total que pagas es $35.700 al mes. Incluye todo: pases para Apple y Google Wallet, hasta 5 locales, miembros ilimitados, geocercas de hasta 5 km, notificaciones por cercanía, campañas ilimitadas, validación en caja, landing de alta y reportes de visitas y canjes. No hay funciones bloqueadas ni extras por pagar.",
   },
   {
     q: "¿Hay permanencia mínima?",

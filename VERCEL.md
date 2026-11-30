@@ -110,7 +110,7 @@ Luego revisa las demás rutas:
 
 | Ruta | Deberías ver |
 |---|---|
-| `/` | Landing con vídeo, un solo plan de $30.000 |
+| `/` | Landing con vídeo y el plan de $30.000 + IVA ($35.700 total) |
 | `/admin` | Login que pide contraseña |
 | `/login` | Acceso del restaurante |
 | `/activar` | Formulario de alta con geocerca |
@@ -278,7 +278,7 @@ dónde defines `DATABASE_URL`.
 - [ ] Repo `kpz1994/LealPass` importado
 - [ ] `DATABASE_URL`, `ADMIN_PASSWORD` y los 2 secretos de sesión agregados
 - [ ] `/api/health` responde `{"ok":true}`
-- [ ] `/` muestra la landing con el plan de $30.000
+- [ ] `/` muestra el plan de $30.000 + IVA con el total $35.700
 - [ ] `/admin` pide la contraseña
 - [ ] Un `git push` de prueba generó un deploy nuevo
 

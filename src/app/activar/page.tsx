@@ -3,7 +3,7 @@ import SiteNav from "@/components/site-nav";
 import Reveal from "@/components/reveal";
 import { ActivateForm } from "@/components/forms";
 import { SiteFooter } from "@/components/sections";
-import { getPlan, formatMoney, PLAN_LIST } from "@/lib/plans";
+import { getPlan, formatMoney, IVA_RATE } from "@/lib/plans";
 
 export const dynamic = "force-dynamic";
 
@@ -43,10 +43,16 @@ export default async function ActivatePage({
                   </p>
                   <p className="mt-1 text-xs text-white/55">{selected.limits.radius}</p>
                 </div>
-                <p className="font-display text-2xl font-extrabold">
-                  {formatMoney(selected.price)}
-                  <span className="text-xs font-medium text-white/45"> /mes</span>
-                </p>
+                <div className="text-right">
+                  <p className="font-display text-2xl font-extrabold">
+                    {formatMoney(selected.price)}
+                    <span className="text-xs font-medium text-white/45"> /mes + IVA</span>
+                  </p>
+                  <p className="mt-1 text-[11px] text-white/55">
+                    Total {formatMoney(selected.totalPrice)} con IVA{" "}
+                    {Math.round(IVA_RATE * 100)}% incluido
+                  </p>
+                </div>
               </div>
             </div>
 

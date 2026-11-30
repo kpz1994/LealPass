@@ -11,7 +11,12 @@ export type PlanId = "unico";
 export type Plan = {
   id: PlanId;
   name: string;
+  /** Precio neto mensual, sin IVA. */
   price: number;
+  /** IVA que se aplica sobre el precio neto. */
+  ivaAmount: number;
+  /** Total mensual que paga el cliente, con IVA incluido. */
+  totalPrice: number;
   tagline: string;
   highlight: boolean;
   badge?: string;
@@ -24,11 +29,32 @@ export type Plan = {
   features: string[];
 };
 
+/**
+ * IVA chileno. Es una tasa fija por ley, así que la declaramos una sola vez:
+ * todo el desglose del sitio se calcula a partir de estos valores.
+ *
+ * El plan se publica como "$30.000 + IVA" y el total que paga el cliente es
+ * $35.700 (IVA incluido). La base de datos guarda el TOTAL, porque es el
+ * ingreso real por restaurante y de ahí salen los reportes de MRR.
+ */
+export const IVA_RATE = 0.19;
+
+/** Precio neto mensual del plan, sin IVA. */
+export const PLAN_BASE_PRICE = 30000;
+
+/** IVA que se suma al precio neto. */
+export const PLAN_IVA_AMOUNT = Math.round(PLAN_BASE_PRICE * IVA_RATE);
+
+/** Total mensual que paga el cliente: neto + IVA. */
+export const PLAN_TOTAL_PRICE = PLAN_BASE_PRICE + PLAN_IVA_AMOUNT;
+
 export const PLANS: Record<PlanId, Plan> = {
   unico: {
     id: "unico",
     name: "LealPass",
-    price: 30000,
+    price: PLAN_BASE_PRICE,
+    ivaAmount: PLAN_IVA_AMOUNT,
+    totalPrice: PLAN_TOTAL_PRICE,
     tagline: "Todo incluido para tu restaurante, sin sorpresas en la factura.",
     highlight: true,
     badge: "Todo incluido",
@@ -70,6 +96,16 @@ export function getPlan(_id?: string | null): Plan {
 
 export const CURRENCY = "CLP";
 export const LOCALE = "es-CL";
+
+/** Desglose de precio: neto + IVA = total, con el IVA siempre al 19%. */
+export function priceBreakdown(plan: Plan = PLANS.unico) {
+  return {
+    net: plan.price,
+    iva: plan.ivaAmount,
+    total: plan.totalPrice,
+    rate: IVA_RATE,
+  };
+}
 
 export function formatMoney(value: number): string {
   return new Intl.NumberFormat(LOCALE, {

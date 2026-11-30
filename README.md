@@ -10,7 +10,7 @@ Producto de **Dev Media Chile**. Tarjetas de sellos digitales que viven en **App
 | **[FIREBASE.md](./FIREBASE.md)** | Desplegar en Firebase App Hosting |
 | `README.md` (este archivo) | Instalación local, credenciales y Supabase |
 
-- Sitio público: landing con vídeo y un **único plan de $30.000 CLP/mes con todo incluido**.
+- Sitio público: landing con vídeo y un **único plan de $30.000 CLP/mes + IVA** ($35.700 con IVA incluido, 19%).
 - Cuentas de restaurante: **correo + contraseña**, con su propio panel en `/panel`.
 - Panel de administración (equipo LealPass): `/admin`, contraseña **`23091994`**.
 

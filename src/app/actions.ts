@@ -212,7 +212,9 @@ export async function activatePlan(
       promoMessage: promoMessage || null,
       promoActive: promoActive && hasLocation,
       plan: "unico",
-      pricePerMonth: plan.price,
+      // Guardamos el TOTAL que el cliente paga (neto + IVA 19%), porque es el
+      // ingreso real por restaurante y de ahí se calculan los reportes de MRR.
+      pricePerMonth: plan.totalPrice,
       status: "prueba",
       stampsGoal,
       rewardName,
@@ -442,7 +444,7 @@ export async function setRestaurantPlan(formData: FormData): Promise<void> {
   if (!id) return;
   await db
     .update(restaurants)
-    .set({ plan: "unico", pricePerMonth: plan.price })
+    .set({ plan: "unico", pricePerMonth: plan.totalPrice })
     .where(eq(restaurants.id, id));
   revalidatePath("/admin/panel");
 }
@@ -493,7 +495,7 @@ export async function createRestaurant(
     phone: text(formData, "phone") || null,
     city: text(formData, "city") || null,
     plan: "unico",
-    pricePerMonth: plan.price,
+    pricePerMonth: plan.totalPrice,
     status: text(formData, "status") || "prueba",
     rewardName: text(formData, "rewardName") || "Postre o bebida gratis",
   });

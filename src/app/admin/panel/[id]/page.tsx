@@ -196,6 +196,9 @@ export default async function AdminRestaurantDetailPage({
                 <p className="text-[10px] uppercase tracking-widest text-white/40">Suscripción</p>
                 <p className="font-display text-base font-bold">
                   {formatMoney(restaurant.pricePerMonth)}
+                  <span className="block text-[10px] font-medium text-white/45">
+                    neto + IVA 19%
+                  </span>
                 </p>
               </div>
               <div className="col-span-2 rounded-2xl bg-white/[0.04] p-3 sm:col-span-3">

@@ -35,6 +35,7 @@ import {
   formatMoney,
   formatNumber,
   getPlan,
+  PLAN_BASE_PRICE,
 } from "@/lib/plans";
 import { formatDistance } from "@/lib/geo";
 
@@ -662,6 +663,9 @@ export default async function AdminPanelPage() {
                       </div>
                        <p className="mt-1 text-[11px] text-white/45">
                          {formatMoney(row.restaurant.pricePerMonth)}/mes
+                         <span className="block text-[10px] text-white/35">
+                           {formatMoney(PLAN_BASE_PRICE)} + IVA
+                         </span>
                        </p>
                     </td>
                     <td className="py-4 pr-4">

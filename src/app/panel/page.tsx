@@ -166,7 +166,8 @@ export default async function RestaurantPanelPage() {
             <div className="min-w-0">
               <p className="truncate font-display text-sm font-bold">{restaurant.name}</p>
               <p className="truncate text-[11px] text-white/45">
-                Plan {plan.name} · {formatMoney(restaurant.pricePerMonth)}/mes · estado{" "}
+                Plan {plan.name} · {formatMoney(restaurant.pricePerMonth)}/mes con IVA
+                incluido ({formatMoney(restaurant.pricePerMonth - 5700)} neto) · estado{" "}
                 {restaurant.status}
               </p>
             </div>
